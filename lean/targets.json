@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "5963b82969e3aa047cb2f8b718b217ef3b512a847980f57629209882853175ef",
-      "source": {
-        "revision": "189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
-        "path": "README.md",
-        "sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71",
-        "authors": [
-          "Witold Sikora",
-          "Piotr Kuc"
-        ],
-        "locator": "Page 14, Question Nine dot Two, part C. The question refers to Corollary One dot Two on page 2.",
-        "prior_credit": "Sikora and Kuc prove the uniform upper bound in Corollary One dot Two. The Trureturing formalization constructs tournaments that exceed every proposed uniform bound with a smaller positive base, using an odd-order Fibonacci lower bound."
-      },
       "reading": {
         "en": {
           "statement": "For an $n$-vertex tournament $T$, let $A(T)$ be the number of subsets $X$ of its vertex set for which the indegrees of all vertices of $X$ in the induced tournament $T[X]$ have the same parity. Count subsets of every size, including the empty set.\n\nCorollary 1.2 of Sikora and Kuc gives $A(T)\\le 2\\varphi^n-1$, where $\\varphi=(1+\\sqrt{5})/2$. Is $\\varphi$ the optimal exponential base? Equivalently, for every real $b$ with $0<b<\\varphi$ and every real $C$, does there exist a finite tournament $T$ on $n$ vertices such that\n$$A(T)>C b^n?$$",
@@ -36,7 +23,44 @@
           "title": "锦标赛中入度奇偶性一致的顶点子集计数的最优指数底数",
           "value": "这项问题确定在使用统一前置系数时，对所有有限锦标赛成立的计数上界的最小指数底数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty subset and singletons are counted. Zero and the golden ratio are excluded as trial bases. Nonpositive prefactors are covered because the count is positive.",
+        "correspondence": {
+          "conclusion": "For every such base and prefactor, a finite tournament exists whose equal indegree parity subset count strictly exceeds the proposed bound.",
+          "correspondence": "The paper gives a uniform bound at the golden ratio. Excluding every smaller positive base is the remaining obligation for an affirmative answer.",
+          "definitions": "A tournament has one directed edge per distinct pair and no loops. Induced indegree counts incoming neighbours inside the subset whose parity is tested.",
+          "hypotheses": "For each proposed uniform bound, the base is a positive real number strictly below the golden ratio and the prefactor is real.",
+          "reviewer": "site-review-Jige0oVDrKh_paEBHrdX5nsG4f9ZMCCM_gjg7HJcwnw",
+          "scope": "Question Nine dot Two, part C, concerns all subset sizes. The fixed size parity conjecture and the carousel and colour questions have separate source clauses.",
+          "source_statement": "Sikora and Kuc ask whether the golden ratio in Corollary One dot Two is the optimal exponential base. The same paper confirms that the count ranges over all subset sizes."
+        },
+        "dependencies": "The target uses Mathlib for finite sets, real arithmetic and the real square root. The paper supplies the endpoint upper bound.",
+        "domains": "The witness order is a natural number. The vertices are the finite labels of that order. The base and prefactor are real numbers.",
+        "evidence": {
+          "audit_sha256": "3d6ebf903cac5eb4e5f5bf1c971e5c0b47a9d6778b3bf87b09465a8a382970d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "52bb6f5ee3969437a5c1a3c3b100d8d9520947b058223c2ac5e0eb844da2073b"
+        },
+        "nonvacuity": "The interval contains one and the statement must hold for arbitrarily large positive prefactors. One fixed tournament cannot supply all the witnesses for a fixed base.",
+        "preparer": "site-publication-189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
+        "reviewer": "site-review-Jige0oVDrKh_paEBHrdX5nsG4f9ZMCCM_gjg7HJcwnw",
+        "source_sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71",
+        "target_digest": "5963b82969e3aa047cb2f8b718b217ef3b512a847980f57629209882853175ef"
+      },
+      "source": {
+        "authors": [
+          "Witold Sikora",
+          "Piotr Kuc"
+        ],
+        "locator": "Page 14, Question Nine dot Two, part C. The question refers to Corollary One dot Two on page 2.",
+        "path": "README.md",
+        "prior_credit": "Sikora and Kuc prove the uniform upper bound in Corollary One dot Two. The Trureturing formalization constructs tournaments that exceed every proposed uniform bound with a smaller positive base, using an odd-order Fibonacci lower bound.",
+        "revision": "189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
+        "sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71"
+      },
+      "state": "ready",
+      "target_digest": "5963b82969e3aa047cb2f8b718b217ef3b512a847980f57629209882853175ef"
     }
   }
 }
