@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At orders zero and one there are no distinct pairs. Any present vertex still satisfies the no loop condition.",
+      "clause": "tournament",
+      "conclusion": "The no loop condition and the equivalence with the negation of the reverse arc give exactly one arc on each distinct pair.",
+      "definitions": "The relation holds from the first vertex to the second exactly when an arc goes in that direction.",
+      "dependencies": "The target uses the natural number indexed type of finite labels and negation on its arc predicate.",
+      "hypotheses": "The witness relation is on the finite set of labels for the chosen natural number order.",
+      "nonvacuity": "Finite tournaments exist at every order by orienting each unordered pair from its smaller label to its larger label.",
+      "quantifiers": "The first condition ranges over all vertices. The second ranges over all pairs of distinct vertices.",
+      "scope_and_credit": "This is the ambient object in the introduction of Sikora and Kuc and in their optimal base question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the no loop condition gives zero incoming arcs. An empty subset requires no indegree comparison.",
+      "clause": "induced-indegree",
+      "conclusion": "The incoming edge filter counts exactly the in neighbours of the vertex in the induced subtournament.",
+      "definitions": "The count filters the subset by arcs from its elements into the chosen vertex and takes the cardinality of the filter.",
+      "dependencies": "The tournament relation fixes arc direction and the finite subset supplies the possible incoming neighbours.",
+      "hypotheses": "The arc relation belongs to the witness tournament. The subset and the vertex use that same finite vertex type.",
+      "nonvacuity": "The filter has a finite cardinality for every subset and vertex, with classical decidability for the arc predicate.",
+      "quantifiers": "The indegree definition takes the chosen vertex and subset as arguments. The parity test uses it on vertices inside the subset.",
+      "scope_and_credit": "The paper introduction defines induced indegree by incoming neighbours inside the subset. Both localized assumption fields follow it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set passes the pairwise test vacuously, and a singleton passes because its only comparison is reflexive.",
+      "clause": "all-subsets-with-equal-parity",
+      "conclusion": "The filtered powerset contains exactly the subsets with constant induced indegree parity. Its cardinality is the requested count.",
+      "definitions": "Equality of the natural number remainders modulo two tests the parity of the two induced indegrees.",
+      "dependencies": "This clause uses the incoming edge count, the powerset of the full finite vertex set, and natural number remainder.",
+      "hypotheses": "The compared vertices lie in the same subset and their induced indegrees use the arc relation of the host.",
+      "nonvacuity": "The filtered powerset contains the empty subset, so its cardinality is at least one for every host.",
+      "quantifiers": "The filter considers every subset and then every pair of vertices belonging to that same candidate subset.",
+      "scope_and_credit": "Sikora and Kuc include the empty set in Corollary One dot Two and confirm that part C concerns all sizes on page fifteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval excludes zero and the golden ratio. The count includes the empty set, so nonpositive prefactors impose no additional restriction.",
+      "clause": "all-smaller-positive-bases",
+      "conclusion": "Each fixed base and prefactor must have its own strict witness. Those variables precede the choice of order and tournament.",
+      "definitions": "The golden ratio is half the sum of one and the square root of five. The prefactor is a real constant in the proposed bound.",
+      "dependencies": "Corollary One dot Two gives a uniform bound at the endpoint with prefactor two. Lean uses the standard real square root.",
+      "hypotheses": "Both comparisons on the proposed base are strict. It is positive and below the golden ratio.",
+      "nonvacuity": "The interval contains one because the golden ratio is greater than one. Positive prefactors impose genuine lower requirements on witness counts.",
+      "quantifiers": "The closed proposition is universal in the real base and, for every admissible base, in the real prefactor.",
+      "scope_and_credit": "Sikora and Kuc prove the cited upper bound. Their optimality question supplies the obligation to exclude smaller positive bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Order zero contributes just the empty subset. Arbitrarily large positive prefactors prevent this order from satisfying the full universal statement.",
+      "clause": "strict-existential-witness",
+      "conclusion": "The proposed bound lies strictly below the counted cardinality. The witness rules out that proposed uniform upper bound.",
+      "definitions": "The real comparison uses the cardinality of the parity filtered powerset and a natural number power of the real base.",
+      "dependencies": "Relabelling a finite tournament preserves all induced indegrees and their parities, so finite labels preserve witnesses.",
+      "hypotheses": "The witness satisfies the tournament conditions on its arc relation, and its order is the exponent of the proposed bound.",
+      "nonvacuity": "The prefactor ranges over all positive values, so the ratio of the count to the candidate exponential power must be unbounded.",
+      "quantifiers": "For each admissible base and every real prefactor there exists a natural number order and a tournament of that order.",
+      "scope_and_credit": "This is the affirmative direction of Question Nine dot Two, part C. The later Trureturing declaration is cited for this direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "52bb6f5ee3969437a5c1a3c3b100d8d9520947b058223c2ac5e0eb844da2073b",
+  "repository": "lean4human/L4H-20261213-080512-CDF7-GoldenRatioIsOptimalForEqualIndegreeParitySubsets",
+  "reviewer_operation": "site-review-Jige0oVDrKh_paEBHrdX5nsG4f9ZMCCM_gjg7HJcwnw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question Nine dot Two, part C, asks whether the base of Corollary One dot Two is optimal, and page fifteen confirms the count covers all subset sizes. The corollary already proves a uniform bound at the golden ratio. The five anchors cover the host relation, incoming induced degree, the count including the empty subset, the admissible bases and prefactors, and the strict counterexample to uniformity. Relabelling preserves the count. Allowing all real prefactors is equivalent to allowing positive prefactors because every count is positive.",
+  "source_digest": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71",
+  "target_id": "proposition"
+}

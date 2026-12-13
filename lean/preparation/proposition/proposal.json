@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A tournament has exactly one directed edge between any two distinct vertices and has no loops.",
+      "id": "tournament",
+      "lean_fragment": "def indegreeParityIsTournament {n : ℕ} (arc : Fin n → Fin n → Prop) : Prop :=\n  (∀ u, ¬ arc u u) ∧ ∀ u v, u ≠ v → (arc u v ↔ ¬ arc v u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indegree of $u$ in $T[X]$ counts the vertices of $X$ with an edge directed to $u$.",
+      "id": "induced-indegree",
+      "lean_fragment": "noncomputable def tournamentIndegree {n : ℕ} (arc : Fin n → Fin n → Prop)\n    (s : Finset (Fin n)) (u : Fin n) : ℕ := by\n  classical\n  exact (s.filter fun v => arc v u).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an $n$-vertex tournament $T$, let $A(T)$ be the number of subsets $X$ of its vertex set for which the indegrees of all vertices of $X$ in the induced tournament $T[X]$ have the same parity. Count subsets of every size, including the empty set.",
+      "id": "all-subsets-with-equal-parity",
+      "lean_fragment": "noncomputable def tournamentEqualIndegreeParitySubsets {n : ℕ}\n    (arc : Fin n → Fin n → Prop) : Finset (Finset (Fin n)) := by\n  classical\n  exact (Finset.univ : Finset (Fin n)).powerset.filter fun s =>\n    ∀ u ∈ s, ∀ v ∈ s, tournamentIndegree arc s u % 2 = tournamentIndegree arc s v % 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Corollary 1.2 of Sikora and Kuc gives $A(T)\\le 2\\varphi^n-1$, where $\\varphi=(1+\\sqrt{5})/2$. Is $\\varphi$ the optimal exponential base? Equivalently, for every real $b$ with $0<b<\\varphi$ and every real $C$,",
+      "id": "all-smaller-positive-bases",
+      "lean_fragment": "∀ b : ℝ, 0 < b → b < (1 + Real.sqrt 5) / 2 → ∀ C : ℝ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite tournament $T$ on $n$ vertices such that\n$$A(T)>C b^n?$$",
+      "id": "strict-existential-witness",
+      "lean_fragment": "∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n      indegreeParityIsTournament arc ∧\n        C * b ^ n < ((tournamentEqualIndegreeParitySubsets arc).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement requires a finite tournament exceeding each proposed uniform bound with a positive base below the golden ratio. Together with the published upper bound, this determines the least possible base.",
+      "credit": "Witold Sikora and Piotr Kuc proved the uniform upper bound in Corollary One dot Two and asked about its optimality in Question Nine dot Two, part C. The Trureturing archive records the later odd order construction and Fibonacci lower bound.",
+      "motivation": "A tournament may contain many vertex subsets on which all induced indegrees have the same parity. The authors ask how fast the largest possible count grows as the number of vertices increases.",
+      "statement": "For an $n$-vertex tournament $T$, let $A(T)$ be the number of subsets $X$ of its vertex set for which the indegrees of all vertices of $X$ in the induced tournament $T[X]$ have the same parity. Count subsets of every size, including the empty set.\n\nCorollary 1.2 of Sikora and Kuc gives $A(T)\\le 2\\varphi^n-1$, where $\\varphi=(1+\\sqrt{5})/2$. Is $\\varphi$ the optimal exponential base? Equivalently, for every real $b$ with $0<b<\\varphi$ and every real $C$, does there exist a finite tournament $T$ on $n$ vertices such that\n$$A(T)>C b^n?$$",
+      "title": "Optimal exponential base for equal-indegree-parity subsets in tournaments"
+    },
+    "zh": {
+      "contribution": "形式化命题要求对每条采用小于黄金比例的正底数的候选统一上界，找到一个超过它的有限锦标赛。结合论文给出的上界，这就确定了最小可行底数。",
+      "credit": "Witold Sikora 和 Piotr Kuc 在推论一点二证明了统一上界，并在第九点二问的 C 小问询问底数是否最优。Trureturing 档案登记了后续的奇数阶锦标赛构造及斐波那契下界。",
+      "motivation": "锦标赛中可能有许多这样的顶点子集，子集内各顶点的诱导入度奇偶性一致。原问考察顶点数增长时，这类子集的最大可能数量增长得有多快。",
+      "statement": "设 $T$ 是一个有 $n$ 个顶点的锦标赛。若诱导锦标赛 $T[X]$ 中各顶点的入度奇偶性一致，就把顶点子集 $X$ 计入 $A(T)$。计入所有大小的子集，包括空集。\n\nSikora 与 Kuc 在推论 1.2 中得到 $A(T)\\le 2\\varphi^n-1$，其中 $\\varphi=(1+\\sqrt{5})/2$。$\\varphi$ 是否为最优指数底数？等价地，对每个满足 $0<b<\\varphi$ 的实数 $b$ 和每个实数 $C$，是否存在一个有 $n$ 个顶点的有限锦标赛 $T$，使得\n$$A(T)>C b^n?$$",
+      "title": "锦标赛中入度奇偶性一致的顶点子集计数的最优指数底数"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-080512-CDF7-GoldenRatioIsOptimalForEqualIndegreeParitySubsets",
+  "review_scope": {
+    "boundary_cases": "The empty subset and singletons are counted. Zero and the golden ratio are excluded as trial bases. Nonpositive prefactors are covered because the count is positive.",
+    "correspondence": {
+      "conclusion": "For every such base and prefactor, a finite tournament exists whose equal indegree parity subset count strictly exceeds the proposed bound.",
+      "correspondence": "The paper gives a uniform bound at the golden ratio. Excluding every smaller positive base is the remaining obligation for an affirmative answer.",
+      "definitions": "A tournament has one directed edge per distinct pair and no loops. Induced indegree counts incoming neighbours inside the subset whose parity is tested.",
+      "hypotheses": "For each proposed uniform bound, the base is a positive real number strictly below the golden ratio and the prefactor is real.",
+      "reviewer": "site-review-Jige0oVDrKh_paEBHrdX5nsG4f9ZMCCM_gjg7HJcwnw",
+      "scope": "Question Nine dot Two, part C, concerns all subset sizes. The fixed size parity conjecture and the carousel and colour questions have separate source clauses.",
+      "source_statement": "Sikora and Kuc ask whether the golden ratio in Corollary One dot Two is the optimal exponential base. The same paper confirms that the count ranges over all subset sizes."
+    },
+    "dependencies": "The target uses Mathlib for finite sets, real arithmetic and the real square root. The paper supplies the endpoint upper bound.",
+    "domains": "The witness order is a natural number. The vertices are the finite labels of that order. The base and prefactor are real numbers.",
+    "nonvacuity": "The interval contains one and the statement must hold for arbitrarily large positive prefactors. One fixed tournament cannot supply all the witnesses for a fixed base.",
+    "preparer": "site-publication-189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
+    "reviewer": "site-review-Jige0oVDrKh_paEBHrdX5nsG4f9ZMCCM_gjg7HJcwnw",
+    "source_sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71",
+    "target_digest": "5963b82969e3aa047cb2f8b718b217ef3b512a847980f57629209882853175ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Sikora",
+      "Piotr Kuc"
+    ],
+    "locator": "Page 14, Question Nine dot Two, part C. The question refers to Corollary One dot Two on page 2.",
+    "path": "README.md",
+    "prior_credit": "Sikora and Kuc prove the uniform upper bound in Corollary One dot Two. The Trureturing formalization constructs tournaments that exceed every proposed uniform bound with a smaller positive base, using an odd-order Fibonacci lower bound.",
+    "revision": "189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
+    "sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71"
+  },
+  "source_digest": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71",
+  "sources": {
+    "README.md": {
+      "sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef indegreeParityIsTournament {n : ℕ} (arc : Fin n → Fin n → Prop) : Prop :=\n  (∀ u, ¬ arc u u) ∧ ∀ u v, u ≠ v → (arc u v ↔ ¬ arc v u)\n\nnoncomputable def tournamentIndegree {n : ℕ} (arc : Fin n → Fin n → Prop)\n    (s : Finset (Fin n)) (u : Fin n) : ℕ := by\n  classical\n  exact (s.filter fun v => arc v u).card\n\nnoncomputable def tournamentEqualIndegreeParitySubsets {n : ℕ}\n    (arc : Fin n → Fin n → Prop) : Finset (Finset (Fin n)) := by\n  classical\n  exact (Finset.univ : Finset (Fin n)).powerset.filter fun s =>\n    ∀ u ∈ s, ∀ v ∈ s, tournamentIndegree arc s u % 2 = tournamentIndegree arc s v % 2\n\ndef wishpool_target_prop : Prop :=\n  ∀ b : ℝ, 0 < b → b < (1 + Real.sqrt 5) / 2 → ∀ C : ℝ,\n    ∃ (n : ℕ) (arc : Fin n → Fin n → Prop),\n      indegreeParityIsTournament arc ∧\n        C * b ^ n < ((tournamentEqualIndegreeParitySubsets arc).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "5963b82969e3aa047cb2f8b718b217ef3b512a847980f57629209882853175ef"
+  },
+  "target_id": "proposition"
+}
