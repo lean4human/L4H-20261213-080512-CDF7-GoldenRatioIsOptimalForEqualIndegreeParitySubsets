@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-080512-CDF7-GoldenRatioIsOptimalForEqualIndegreeParitySubsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "5963b82969e3aa047cb2f8b718b217ef3b512a847980f57629209882853175ef",
+      "source": {
+        "revision": "189d95ea12974063fb15b34d63ad1d31ce9cfbdc",
+        "path": "README.md",
+        "sha256": "55da0e13df32713cb4ffe544f52d82e9d6f8a4d6357c6c9f8e82cc9b3d37cb71",
+        "authors": [
+          "Witold Sikora",
+          "Piotr Kuc"
+        ],
+        "locator": "Page 14, Question Nine dot Two, part C. The question refers to Corollary One dot Two on page 2.",
+        "prior_credit": "Sikora and Kuc prove the uniform upper bound in Corollary One dot Two. The Trureturing formalization constructs tournaments that exceed every proposed uniform bound with a smaller positive base, using an odd-order Fibonacci lower bound."
+      },
+      "reading": {
+        "en": {
+          "statement": "For an $n$-vertex tournament $T$, let $A(T)$ be the number of subsets $X$ of its vertex set for which the indegrees of all vertices of $X$ in the induced tournament $T[X]$ have the same parity. Count subsets of every size, including the empty set.\n\nCorollary 1.2 of Sikora and Kuc gives $A(T)\\le 2\\varphi^n-1$, where $\\varphi=(1+\\sqrt{5})/2$. Is $\\varphi$ the optimal exponential base? Equivalently, for every real $b$ with $0<b<\\varphi$ and every real $C$, does there exist a finite tournament $T$ on $n$ vertices such that\n$$A(T)>C b^n?$$",
+          "title": "Optimal exponential base for equal-indegree-parity subsets in tournaments",
+          "value": "The question determines the smallest exponential base for a bound that holds for all finite tournaments with one common prefactor."
+        },
+        "zh": {
+          "statement": "设 $T$ 是一个有 $n$ 个顶点的锦标赛。若诱导锦标赛 $T[X]$ 中各顶点的入度奇偶性一致，就把顶点子集 $X$ 计入 $A(T)$。计入所有大小的子集，包括空集。\n\nSikora 与 Kuc 在推论 1.2 中得到 $A(T)\\le 2\\varphi^n-1$，其中 $\\varphi=(1+\\sqrt{5})/2$。$\\varphi$ 是否为最优指数底数？等价地，对每个满足 $0<b<\\varphi$ 的实数 $b$ 和每个实数 $C$，是否存在一个有 $n$ 个顶点的有限锦标赛 $T$，使得\n$$A(T)>C b^n?$$",
+          "title": "锦标赛中入度奇偶性一致的顶点子集计数的最优指数底数",
+          "value": "这项问题确定在使用统一前置系数时，对所有有限锦标赛成立的计数上界的最小指数底数。"
+        }
+      }
+    }
+  }
 }
